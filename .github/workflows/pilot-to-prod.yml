@@ -1,1 +1,30 @@
+name: iOS Compliance - Pilot to Prod
 
+on:
+  workflow_dispatch:
+
+jobs:
+  assign-pilot:
+    name: Stage 1 - Assign to Pilot Group
+    runs-on: windows-latest
+    environment: Pilot
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Pilot dry-run assignment
+        shell: pwsh
+        run: ./scripts/assign-ios-policy.ps1 -Ring Pilot -DryRun
+
+  assign-production:
+    name: Stage 2 - Assign to Production Group
+    needs: assign-pilot
+    runs-on: windows-latest
+    environment: Production   # Pauses here until you approve after pilot feedback
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Production dry-run assignment
+        shell: pwsh
+        run: ./scripts/assign-ios-policy.ps1 -Ring Production -DryRun
