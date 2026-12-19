@@ -1,1 +1,6 @@
-
+{
+  "pilotGroupName": "SG-Intune-Pilot-iOS",
+  "pilotGroupId": "00000000-0000-0000-0000-000000000001",
+  "prodGroupName": "SG-Intune-Prod-iOS",
+  "prodGroupId": "00000000-0000-0000-0000-000000000002"
+}
